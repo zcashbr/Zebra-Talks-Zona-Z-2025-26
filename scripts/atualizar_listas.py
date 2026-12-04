@@ -2,7 +2,6 @@
 """Atualiza as listas automáticas de Zona Z (Substack) e de vídeos/lives (YouTube).
 
 Gera:
-  zona-z/lista-automatica.md        todos os textos do Substack, separados por ano
   zebra-talk/novos-candidatos.md    possíveis Zebra Talks novos (título com "Zebra Talk") que ainda
                                     não estão no README da pasta, para conferência
 
@@ -227,11 +226,6 @@ def main():
     (RAIZ / "zebra-talk").mkdir(exist_ok=True)
     erros = 0
     try:
-        print("Zona Z:", escrever_zona_z(posts_substack()), "textos")
-    except Exception as e:  # mantém o resto da rotina funcionando
-        print("Falha no Substack:", repr(e), file=sys.stderr)
-        erros += 1
-    try:
         todos = videos_youtube()
         n = escrever_youtube(todos)
         print(f"YouTube: {len(todos)} vídeos no canal, {n} possíveis Zebra Talks novos.")
@@ -240,7 +234,7 @@ def main():
     except Exception as e:
         print("Falha no YouTube:", repr(e), file=sys.stderr)
         erros += 1
-    return 1 if erros == 2 else 0
+    return 1 if erros else 0
 
 
 if __name__ == "__main__":
