@@ -20,21 +20,64 @@ CANAL = "https://www.youtube.com/@zcashbrasil"
 RAIZ = Path(__file__).resolve().parent.parent
 
 
-def baixar_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (zcashbr-listas)"})
+CABECALHOS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "Accept": "application/json, text/xml, */*",
+}
+
+
+def baixar(url):
+    req = urllib.request.Request(url, headers=CABECALHOS)
     with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+        return r.read().decode("utf-8")
 
 
-def posts_substack():
+def posts_via_api():
     posts, offset = [], 0
     while True:
-        lote = baixar_json(f"{SUBSTACK}/api/v1/archive?sort=new&limit=50&offset={offset}")
+        lote = json.loads(baixar(f"{SUBSTACK}/api/v1/archive?sort=new&limit=50&offset={offset}"))
         if not lote:
             break
         posts.extend(lote)
         offset += len(lote)
     return posts
+
+
+def posts_via_sitemap_e_feed():
+    """Plano B: sitemap (todos os endereços e datas) + feed RSS (títulos dos mais recentes)."""
+    import re
+    import xml.etree.ElementTree as ET
+
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    raiz = ET.fromstring(baixar(f"{SUBSTACK}/sitemap.xml"))
+    titulos = {}
+    try:
+        feed = ET.fromstring(baixar(f"{SUBSTACK}/feed"))
+        for item in feed.iter("item"):
+            titulos[(item.findtext("link") or "").split("?")[0]] = item.findtext("title")
+    except Exception as e:
+        print("Feed RSS indisponível:", e, file=sys.stderr)
+    posts = []
+    for u in raiz.findall("s:url", ns):
+        loc = u.findtext("s:loc", namespaces=ns) or ""
+        m = re.search(r"/p/([^/?#]+)$", loc)
+        if not m:
+            continue
+        data = u.findtext("s:lastmod", namespaces=ns) or "1970-01-01T00:00:00Z"
+        titulo = titulos.get(loc) or m.group(1).replace("-", " ").capitalize() + " (título pelo endereço)"
+        posts.append({"type": "newsletter", "post_date": data, "title": titulo, "canonical_url": loc})
+    return posts
+
+
+def posts_substack():
+    try:
+        posts = posts_via_api()
+        if posts:
+            return posts
+        print("API do Substack devolveu lista vazia; usando sitemap.", file=sys.stderr)
+    except Exception as e:
+        print("API do Substack falhou:", e, "; usando sitemap.", file=sys.stderr)
+    return posts_via_sitemap_e_feed()
 
 
 def videos_youtube():
@@ -52,7 +95,26 @@ def videos_youtube():
             if v.get("id") and v["id"] not in vistos:
                 vistos.add(v["id"])
                 itens.append(v)
+    completar_datas(itens)
     return itens
+
+
+def completar_datas(itens):
+    """A lista rápida não traz datas; busca a data de publicação de cada vídeo."""
+    urls = [f"https://www.youtube.com/watch?v={v['id']}" for v in itens]
+    por_id = {v["id"]: v for v in itens}
+    for i in range(0, len(urls), 40):
+        saida = subprocess.run(
+            ["yt-dlp", "--skip-download", "--ignore-errors", "--no-warnings",
+             "--print", "%(id)s\t%(upload_date)s\t%(release_date)s"] + urls[i:i + 40],
+            capture_output=True, text=True,
+        )
+        for linha in saida.stdout.splitlines():
+            partes = linha.split("\t")
+            if len(partes) == 3 and partes[0] in por_id:
+                data = partes[2] if partes[2] not in ("NA", "") else partes[1]
+                if data not in ("NA", ""):
+                    por_id[partes[0]]["upload_date"] = data
 
 
 def data_iso(texto):
