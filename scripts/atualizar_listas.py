@@ -189,7 +189,7 @@ def main():
     try:
         print("Zona Z:", escrever_zona_z(posts_substack()), "textos")
     except Exception as e:  # mantém o resto da rotina funcionando
-        print("Falha no Substack:", e, file=sys.stderr)
+        print("Falha no Substack:", repr(e), file=sys.stderr)
         erros += 1
     try:
         n = escrever_youtube(videos_youtube())
@@ -197,7 +197,7 @@ def main():
         if n == 0:
             erros += 1
     except Exception as e:
-        print("Falha no YouTube:", e, file=sys.stderr)
+        print("Falha no YouTube:", repr(e), file=sys.stderr)
         erros += 1
     return 1 if erros == 2 else 0
 
