@@ -3,11 +3,13 @@
 
 Gera:
   zona-z/lista-automatica.md        todos os textos do Substack, separados por ano
-  zebra-talk/lista-automatica.md    todos os vídeos e transmissões do canal, separados por ano
+  zebra-talk/novos-candidatos.md    possíveis Zebra Talks novos (título com "Zebra Talk") que ainda
+                                    não estão no README da pasta, para conferência
 
 Os arquivos README.md de cada pasta (curados à mão) não são alterados.
 """
 import json
+import re
 import subprocess
 import sys
 import urllib.request
@@ -116,7 +118,6 @@ def videos_youtube():
             if v.get("id") and v["id"] not in vistos:
                 vistos.add(v["id"])
                 itens.append(v)
-    completar_datas(itens)
     return itens
 
 
@@ -191,28 +192,34 @@ def escrever_zona_z(posts):
     return len(linhas)
 
 
+def ids_ja_listados():
+    texto = (RAIZ / "zebra-talk" / "README.md").read_text(encoding="utf-8")
+    return set(re.findall(r"(?:watch\?v=|live/)([A-Za-z0-9_-]{11})", texto))
+
+
 def escrever_youtube(videos):
+    """Só considera vídeos com "Zebra Talk" no título que ainda não estão no README."""
+    conhecidos = ids_ja_listados()
+    novos = [v for v in videos
+             if v["id"] not in conhecidos and re.search(r"zebra\s*talk", v.get("title") or "", re.I)]
+    arquivo = RAIZ / "zebra-talk" / "novos-candidatos.md"
+    if not novos:
+        arquivo.unlink(missing_ok=True)
+        return 0
+    completar_datas(novos)
     linhas = []
-    for v in videos:
-        ts = v.get("timestamp") or v.get("release_timestamp")
-        if ts:
-            dt = datetime.fromtimestamp(ts, tz=timezone.utc)
-            data = dt.strftime("%d/%m/%Y")
-        elif v.get("upload_date"):
-            dt = datetime.strptime(v["upload_date"], "%Y%m%d").replace(tzinfo=timezone.utc)
-            data = dt.strftime("%d/%m/%Y")
-        else:
-            dt, data = datetime(1970, 1, 1, tzinfo=timezone.utc), "sem data"
-        url = f"https://www.youtube.com/watch?v={v['id']}"
-        linhas.append((dt, [data, celula(v.get("title")), f"[YouTube]({url})"]))
-    texto = (
-        "# Vídeos e lives do canal (lista automática)\n\n"
-        f"Gerada a partir de {CANAL}. Inclui todas as transmissões e vídeos, não só os Zebra Talks. "
-        "Vídeos sem data aparecem em 1970. Não edite à mão: o arquivo é refeito toda semana.\n\n"
-        + tabela_por_ano(linhas, ["Data", "Título", "Link"])
+    for v in novos:
+        d = v.get("upload_date")
+        data = f"{d[6:8]}/{d[4:6]}/{d[:4]}" if d else "sem data"
+        linhas.append(f"| {data} | {celula(v.get('title'))} | [YouTube](https://www.youtube.com/watch?v={v['id']}) |")
+    arquivo.write_text(
+        "# Possíveis Zebra Talks novos\n\n"
+        "Vídeos do canal com \"Zebra Talk\" no título que ainda não estão no [README](README.md). "
+        "Confira, passe os que forem episódios para o README e este arquivo se atualiza sozinho.\n\n"
+        "| Data | Título | Link |\n|---|---|---|\n" + "\n".join(linhas) + "\n",
+        encoding="utf-8",
     )
-    (RAIZ / "zebra-talk" / "lista-automatica.md").write_text(texto, encoding="utf-8")
-    return len(linhas)
+    return len(novos)
 
 
 def main():
@@ -225,9 +232,10 @@ def main():
         print("Falha no Substack:", repr(e), file=sys.stderr)
         erros += 1
     try:
-        n = escrever_youtube(videos_youtube())
-        print("YouTube:", n, "vídeos")
-        if n == 0:
+        todos = videos_youtube()
+        n = escrever_youtube(todos)
+        print(f"YouTube: {len(todos)} vídeos no canal, {n} possíveis Zebra Talks novos.")
+        if not todos:
             erros += 1
     except Exception as e:
         print("Falha no YouTube:", repr(e), file=sys.stderr)
