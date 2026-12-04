@@ -2,10 +2,10 @@
 """Atualiza as listas automáticas de Zona Z (Substack) e de vídeos/lives (YouTube).
 
 Gera:
-  listas/zona-z.md          todos os textos do Substack, separados por ano
-  listas/youtube-ao-vivo.md todos os vídeos e transmissões do canal, separados por ano
+  zona-z/lista-automatica.md        todos os textos do Substack, separados por ano
+  zebra-talk/lista-automatica.md    todos os vídeos e transmissões do canal, separados por ano
 
-Os arquivos README.md e ZONA-Z.md (curados à mão) não são alterados.
+Os arquivos README.md de cada pasta (curados à mão) não são alterados.
 """
 import json
 import subprocess
@@ -18,7 +18,6 @@ from pathlib import Path
 SUBSTACK = "https://zcashbrazil.substack.com"
 CANAL = "https://www.youtube.com/@zcashbrasil"
 RAIZ = Path(__file__).resolve().parent.parent
-SAIDA = RAIZ / "listas"
 
 
 def baixar_json(url):
@@ -93,7 +92,7 @@ def escrever_zona_z(posts):
         f"Gerada a partir de {SUBSTACK}. Não edite à mão: o arquivo é refeito toda semana.\n\n"
         + tabela_por_ano(linhas, ["Data", "Título", "Link"])
     )
-    (SAIDA / "zona-z.md").write_text(texto, encoding="utf-8")
+    (RAIZ / "zona-z" / "lista-automatica.md").write_text(texto, encoding="utf-8")
     return len(linhas)
 
 
@@ -117,12 +116,13 @@ def escrever_youtube(videos):
         "Vídeos sem data aparecem em 1970. Não edite à mão: o arquivo é refeito toda semana.\n\n"
         + tabela_por_ano(linhas, ["Data", "Título", "Link"])
     )
-    (SAIDA / "youtube-ao-vivo.md").write_text(texto, encoding="utf-8")
+    (RAIZ / "zebra-talk" / "lista-automatica.md").write_text(texto, encoding="utf-8")
     return len(linhas)
 
 
 def main():
-    SAIDA.mkdir(exist_ok=True)
+    (RAIZ / "zona-z").mkdir(exist_ok=True)
+    (RAIZ / "zebra-talk").mkdir(exist_ok=True)
     erros = 0
     try:
         print("Zona Z:", escrever_zona_z(posts_substack()), "textos")

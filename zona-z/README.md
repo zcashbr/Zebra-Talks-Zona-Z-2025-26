@@ -2,7 +2,7 @@
 
 Lista dos textos da newsletter **Zona Z**, publicada no Substack da Zcash Brasil: https://zcashbrazil.substack.com
 
-Organização: [github.com/zcashbr](https://github.com/zcashbr). Para os episódios do podcast, veja o [README](README.md).
+Organização: [github.com/zcashbr](https://github.com/zcashbr). Para os episódios do podcast, veja o [Zebra Talk](../zebra-talk/README.md).
 
 ## 2025
 
