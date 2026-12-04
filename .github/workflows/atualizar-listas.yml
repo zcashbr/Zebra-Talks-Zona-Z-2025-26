@@ -1,0 +1,26 @@
+name: Atualizar listas
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # toda segunda, 12h UTC (9h em Brasília)
+  workflow_dispatch:        # permite rodar na mão pela aba Actions
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yt-dlp
+      - run: python scripts/atualizar_listas.py
+      - name: Commit se houve mudança
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add listas
+          git diff --cached --quiet || (git commit -m "Atualiza listas automáticas" && git push)
