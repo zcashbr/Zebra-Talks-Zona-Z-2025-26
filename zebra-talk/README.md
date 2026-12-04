@@ -57,14 +57,13 @@ O Zebra Talk de 26/11 foi ao vivo no Instagram.
 | 29/07 | Ironwood, the Day After, com Casta (Oxus Finance) | [YouTube](https://www.youtube.com/watch?v=aB--WqXJiPQ) |
 | set | In the Web3 trenches, com Guiriba (Paradigma Education) | [YouTube](https://www.youtube.com/watch?v=hoexJAaSots) · [X](https://x.com/zcashbrazil/status/2098490171389841913) · [Instagram](https://www.instagram.com/p/DdKKnsbqBhH/) |
 | set | Desenvolvendo soluções para a liberdade financeira | [YouTube](https://www.youtube.com/watch?v=gQ3w46Pwf-M) |
-| set/out | Conectando países, moedas e mercados para pagamentos com a facilidade de uma venda local | [YouTube](https://www.youtube.com/watch?v=lMEPUQuxrPo) |
-| set | Gabriel Nunes (Nautt Finance) e Michael sobre levar a privacidade a sério | sem link |
+| set | Gabriel Nunes (Nautt Finance) e Michael: conectando países, moedas e mercados para pagamentos com a facilidade de uma venda local | [YouTube](https://www.youtube.com/watch?v=lMEPUQuxrPo) |
 | 02/10 | Vlad e Zeugh (Boar App) | [YouTube](https://www.youtube.com/watch?v=lNgRjS1FO-Y) |
 | 14/10 | Victor Lacôrte (Vellora) sobre autonomia, privacidade e tecnologia | [YouTube](https://www.youtube.com/watch?v=xOeiHqVk3dA) |
 | 11/11 | Camila Nikolaus: a IA é o apocalipse? | [YouTube](https://www.youtube.com/watch?v=H9UofLSfRrU) |
 | 18/11 | 0xoucan: Leek Wallet, a carteira de hardware de US$ 25 | [YouTube](https://www.youtube.com/watch?v=h2KE2xeeXsQ) |
 | 02/12 | A conta fecha? (Fecoxa, sobre mineração e cripto) | [YouTube](https://www.youtube.com/watch?v=5yjj-5vt08g) |
-| dez | NFTs em 2026: o que realmente sobrou? | [YouTube](https://www.youtube.com/watch?v=MqkVt0nHfSw) |
+| semana de 07/12 (agendado) | NFTs em 2026: o que realmente sobrou? | [YouTube](https://www.youtube.com/watch?v=MqkVt0nHfSw) |
 
 ## Observação
 
