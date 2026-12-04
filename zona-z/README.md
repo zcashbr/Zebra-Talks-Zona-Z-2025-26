@@ -44,23 +44,30 @@ A #7 não apareceu nos relatórios.
 | #44 | Decepção programada | jul | [ler](https://zcashbrazil.substack.com/p/decepcao-programada) |
 | #45 | Rodando a versão antiga | jul | [ler](https://zcashbrazil.substack.com/p/rodando-a-versao-antiga) |
 | #46 | Ninguém valida por você | jul | [ler](https://zcashbrazil.substack.com/p/ninguem-valida-por-voce) |
-| #47 | Ironwood, ou simplesmente pau-ferro | jul/ago | [ler](https://zcashbrazil.substack.com/p/ironwood-ou-simplesmente-pau-ferro) |
-| #48 | Shielded Pool Ironwood (título pelo endereço do link) | ago | [ler](https://zcashbrazil.substack.com/p/shielded-pool-ironwood) |
-| #49 | Proibido ver | ago | [ler](https://zcashbrazil.substack.com/p/proibido-ver) |
-| #50 | O descompasso prometeico (o relatório de setembro numera este texto como #51) | ago | [ler](https://zcashbrazil.substack.com/p/o-descompasso-prometeico) |
-| #52 | título não confirmado | set | sem link |
-| #54 | título não confirmado | set | sem link |
-| n/d | Mesmo Que Todos Concordem: o conforto do consenso | 27/10 | [ler](https://zcashbrazil.substack.com/p/mesmo-que-todos-concordem) |
-| #61 | Mentalidade (Mindset) | nov | [ler](https://zcashbrazil.substack.com/p/mentalidade-mindset) |
-| #62 | Sair da tutela | nov | [ler](https://zcashbrazil.substack.com/p/sair-da-tutela) |
+| #48 | Ironwood, ou simplesmente pau-ferro | 04/08 | [ler](https://zcashbrazil.substack.com/p/ironwood-ou-simplesmente-pau-ferro) |
+| #49 | Shielded Pool Ironwood | 11/08 | [ler](https://zcashbrazil.substack.com/p/shielded-pool-ironwood) |
+| #50 | Proibido ver | 18/08 | [ler](https://zcashbrazil.substack.com/p/proibido-ver) |
+| #51 | O Descompasso Prometeico | 25/08 | [ler](https://zcashbrazil.substack.com/p/o-descompasso-prometeico) |
+| #52 | A Classe Que Você Não Escolhe | 01/09 | [arquivo](https://zcashbrazil.substack.com/archive) |
+| #53 | A Planta Baixa do Novo Mundo | 08/09 | [arquivo](https://zcashbrazil.substack.com/archive) |
+| #54 | A Arte de Pensar | 15/09 | [arquivo](https://zcashbrazil.substack.com/archive) |
+| #55 | A Arte e a Ciência de Decidir | 22/09 | [arquivo](https://zcashbrazil.substack.com/archive) |
+| #56 | A mudança que incomoda o outro | 29/09 | [arquivo](https://zcashbrazil.substack.com/archive) |
+| #57 | Dinheiro é Confiança | 06/10 | [arquivo](https://zcashbrazil.substack.com/archive) |
+| #58 | Zelamos por nossos direitos ao cumprir deveres? | 13/10 | [arquivo](https://zcashbrazil.substack.com/archive) |
+| #59 | O Que Vamos Fazer de Nós Mesmos Com a IA? | 20/10 | [arquivo](https://zcashbrazil.substack.com/archive) |
+| #60 | Mesmo Que Todos Concordem: o conforto do consenso | 27/10 | [ler](https://zcashbrazil.substack.com/p/mesmo-que-todos-concordem) |
+| #61 | Mentalidade (Mindset) | 03/11 | [ler](https://zcashbrazil.substack.com/p/mentalidade-mindset) |
+| #62 | Sair da tutela | 10/11 | [ler](https://zcashbrazil.substack.com/p/sair-da-tutela) |
 | #63 | O esforço ainda é moeda? | 17/11 | [ler](https://zcashbrazil.substack.com/p/o-esforco-ainda-e-moeda) |
-| #64 | Vida digital | nov | [ler](https://zcashbrazil.substack.com/p/vida-digital) |
+| #64 | Vida digital | 24/11 | [ler](https://zcashbrazil.substack.com/p/vida-digital) |
+| #65 | Sua função foi descontinuada | 01/12 | [arquivo](https://zcashbrazil.substack.com/archive) |
 
-Os endereços de #61, #62 e #64 foram montados a partir do título e ainda não foram conferidos. Também citados nas anotações, sem link confirmado: "Você cuida dos seus direitos ao exercer seus deveres?" (semana de 12/10) e a reflexão sobre IA que inverte o foco (a partir de 19/10).
+De agosto em diante, as datas vêm do arquivo do Substack (publicação semanal às terças-feiras). A numeração foi deduzida pela contagem semanal, a partir do #51 (citado no relatório de setembro) e do #61 (Mentalidade), e vale conferir. Os endereços de #61, #62 e #64 foram montados a partir do título e não foram conferidos. Onde aparece "arquivo", o endereço do texto ainda não foi coletado.
+
+O arquivo do Substack também tem outros tipos de texto (Shielded Magazine, Arborist Call, tutoriais e linha do tempo), que não fazem parte do Zona Z e não entram nesta lista.
 
 ## Lacunas
 
 - 2025: #7 e os títulos de #2, #3, #4, #16, #17 e #18.
-- 2026: janeiro e fevereiro (exceto 24/02), abril e começo de maio (#31 a #37), #43, #51, #53, #55 a #60 e as edições de 12/10 e 19/10.
-
-Para completar, abra uma issue ou um pull request com o título, a data e o link que faltam.
+- 2026: janeiro e fevereiro (exceto 24/02), abril e começo de maio (#31 a #37), #43 e as edições de julho (as de #44 a #46 estão sem data exata e pode haver uma #47 em 28/07).
