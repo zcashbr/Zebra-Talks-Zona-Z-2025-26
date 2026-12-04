@@ -22,7 +22,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 CABECALHOS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-    "Accept": "application/json, text/xml, */*",
+    "Accept": "application/json, text/xml, application/rss+xml, */*",
+    "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+    "Referer": "https://zcashbrazil.substack.com/archive",
 }
 
 
@@ -69,15 +71,34 @@ def posts_via_sitemap_e_feed():
     return posts
 
 
+def posts_via_feed():
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+
+    feed = ET.fromstring(baixar(f"{SUBSTACK}/feed"))
+    posts = []
+    for item in feed.iter("item"):
+        data = parsedate_to_datetime(item.findtext("pubDate")).astimezone(timezone.utc)
+        posts.append({"type": "newsletter", "post_date": data.isoformat(),
+                      "title": item.findtext("title"),
+                      "canonical_url": (item.findtext("link") or "").split("?")[0]})
+    return posts
+
+
 def posts_substack():
-    try:
-        posts = posts_via_api()
-        if posts:
-            return posts
-        print("API do Substack devolveu lista vazia; usando sitemap.", file=sys.stderr)
-    except Exception as e:
-        print("API do Substack falhou:", e, "; usando sitemap.", file=sys.stderr)
-    return posts_via_sitemap_e_feed()
+    tentativas = [("API do arquivo", posts_via_api),
+                  ("sitemap", posts_via_sitemap_e_feed),
+                  ("feed RSS (só os mais recentes)", posts_via_feed)]
+    for nome, funcao in tentativas:
+        try:
+            posts = funcao()
+            if posts:
+                print(f"Substack: {nome} funcionou ({len(posts)} textos).")
+                return posts
+            print(f"Substack: {nome} devolveu lista vazia.", file=sys.stderr)
+        except Exception as e:
+            print(f"Substack: {nome} falhou: {e!r}", file=sys.stderr)
+    raise RuntimeError("todas as tentativas no Substack falharam")
 
 
 def videos_youtube():
@@ -103,18 +124,30 @@ def completar_datas(itens):
     """A lista rápida não traz datas; busca a data de publicação de cada vídeo."""
     urls = [f"https://www.youtube.com/watch?v={v['id']}" for v in itens]
     por_id = {v["id"]: v for v in itens}
+    clientes = [None, "tv", "web_safari", "mweb", "ios"]
     for i in range(0, len(urls), 40):
-        saida = subprocess.run(
-            ["yt-dlp", "--skip-download", "--ignore-errors", "--no-warnings",
-             "--print", "%(id)s\t%(upload_date)s\t%(release_date)s"] + urls[i:i + 40],
-            capture_output=True, text=True,
-        )
-        for linha in saida.stdout.splitlines():
-            partes = linha.split("\t")
-            if len(partes) == 3 and partes[0] in por_id:
-                data = partes[2] if partes[2] not in ("NA", "") else partes[1]
-                if data not in ("NA", ""):
-                    por_id[partes[0]]["upload_date"] = data
+        pendentes = [u for u in urls[i:i + 40] if "upload_date" not in por_id[u.split("=")[-1]]]
+        for cliente in clientes:
+            if not pendentes:
+                break
+            cmd = ["yt-dlp", "--skip-download", "--ignore-errors", "--no-warnings",
+                   "--print", "%(id)s\t%(upload_date)s\t%(release_date)s"]
+            if cliente:
+                cmd += ["--extractor-args", f"youtube:player_client={cliente}"]
+            saida = subprocess.run(cmd + pendentes, capture_output=True, text=True)
+            for linha in saida.stdout.splitlines():
+                partes = linha.split("\t")
+                if len(partes) == 3 and partes[0] in por_id:
+                    data = partes[2] if partes[2] not in ("NA", "") else partes[1]
+                    if data not in ("NA", ""):
+                        por_id[partes[0]]["upload_date"] = data
+            pendentes = [u for u in pendentes if "upload_date" not in por_id[u.split("=")[-1]]]
+            if pendentes and i == 0:
+                erro = (saida.stderr.strip().splitlines() or ["sem mensagem"])[0][:200]
+                print(f"YouTube datas (cliente {cliente or 'padrão'}): faltam {len(pendentes)} de 40. {erro}",
+                      file=sys.stderr)
+    sem = sum(1 for v in itens if "upload_date" not in v)
+    print(f"YouTube: {len(itens) - sem} vídeos com data, {sem} sem data.")
 
 
 def data_iso(texto):
