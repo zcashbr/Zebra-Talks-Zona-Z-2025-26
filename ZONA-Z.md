@@ -1,0 +1,66 @@
+# Zona Z
+
+Lista dos textos da newsletter **Zona Z**, publicada no Substack da Zcash Brasil: https://zcashbrazil.substack.com
+
+Organização: [github.com/zcashbr](https://github.com/zcashbr). Para os episódios do podcast, veja o [README](README.md).
+
+## 2025
+
+| Nº | Título | Link |
+|----|--------|------|
+| #1 | Autonomia Financeira e Mentalidade Empreendedora | [ler](https://zcashbrazil.substack.com/p/autonomiafinanceira) |
+| #2 | título não confirmado | [ler](https://zcashbrazil.substack.com/p/autonomiafinanceira2) |
+| #3 | título não confirmado | [ler](https://zcashbrazil.substack.com/p/autonomia-financeira-e-mentalidade) |
+| #4 | título não confirmado | [ler](https://substack.com/home/post/p-173176715) |
+| #5 | Todo jogo tem estratégia | [ler](https://zcashbrazil.substack.com/p/todo-jogo-tem-estrategia) |
+| #6 | O Jogo da Liberdade | [ler](https://zcashbrazil.substack.com/p/o-jogo-da-liberdade) |
+| #8 | O mendigo de conquistas pequenas | [ler](https://zcashbrazil.substack.com/p/o-mendigo-de-conquistas-pequenas) |
+| #9 | O Dinheiro | [ler](https://zcashbrazil.substack.com/p/o-dinheiro) |
+| #10 | A grande ilusão | [ler](https://zcashbrazil.substack.com/p/a-grande-ilusao) |
+| #11 | Além do fiduciário | [ler](https://zcashbrazil.substack.com/p/alem-do-fiduciario) |
+| #12 | Privacidade ou Pânico | [ler](https://zcashbrazil.substack.com/p/privacidadeoupanico) |
+| #13 | Nomadismo Digital | [ler](https://open.substack.com/pub/zcashbrazil/p/nomadismo-digital) |
+| #14 | O Piloto Automático da Mente | [ler](https://zcashbrazil.substack.com/p/o-piloto-automatico-da-mente) |
+| #15 | A sombra que nos observa | [ler](https://zcashbrazil.substack.com/p/a-sombra-que-nos-observa) |
+| #16 a #18 | títulos não confirmados (dez) | [#16 no X](https://x.com/zcashbrazil/status/1995857538261418088) · [#17 no X](https://x.com/zcashbrazil/status/1998417040235721091) · [#18 no X](https://x.com/zcashbrazil/status/2001313978857693222) |
+
+A #7 não apareceu nos relatórios.
+
+## 2026
+
+| Nº | Título | Data | Link |
+|----|--------|------|------|
+| n/d | As Várias Faces do Dinheiro | 24/02 | [ler](https://zcashbrazil.substack.com/p/as-varias-faces-do-dinheiro) |
+| #27 | O que entendemos sobre a ordem mundial | mar | [ler](https://zcashbrazil.substack.com/p/o-que-entendemos-sobre-a-ordem-mundial) |
+| #28 | título não confirmado | mar | [ler](https://substack.com/home/post/p-190500750) |
+| #29 | A engenharia de um aporte | mar | [ler](https://zcashbrazil.substack.com/p/a-engenharia-de-um-aporte) |
+| #30 | Um network state no Brasil | mar | [ler](https://zcashbrazil.substack.com/p/um-network-state-no-brasil) |
+| #38 | A Força das Comunidades Web3: o indispensável papel do construtor | 19/05 | [ler](https://zcashbrazil.substack.com/p/a-forca-das-comunidades-web3) |
+| #39 | Vigilância Financeira | 26/05 | [ler](https://zcashbrazil.substack.com/p/vigilancia-financeira) |
+| Especial | Especial Eventos: a força dos encontros presenciais no ecossistema Web3 | 03/06 | [ler](https://zcashbrazil.substack.com/p/especial-eventos) |
+| #40 | Bem e Mal | jun | [ler](https://zcashbrazil.substack.com/p/bem-e-mal) |
+| #41 | Sem reis, sem deuses, sem chefes | jun | [ler](https://zcashbrazil.substack.com/p/sem-reis-sem-deuses-sem-chefes) |
+| #42 | A ilusão da liberdade | jun | [ler](https://zcashbrazil.substack.com/p/a-ilusao-da-liberdade) |
+| #44 | Decepção programada | jul | [ler](https://zcashbrazil.substack.com/p/decepcao-programada) |
+| #45 | Rodando a versão antiga | jul | [ler](https://zcashbrazil.substack.com/p/rodando-a-versao-antiga) |
+| #46 | Ninguém valida por você | jul | [ler](https://zcashbrazil.substack.com/p/ninguem-valida-por-voce) |
+| #47 | Ironwood, ou simplesmente pau-ferro | jul/ago | [ler](https://zcashbrazil.substack.com/p/ironwood-ou-simplesmente-pau-ferro) |
+| #48 | Shielded Pool Ironwood (título pelo endereço do link) | ago | [ler](https://zcashbrazil.substack.com/p/shielded-pool-ironwood) |
+| #49 | Proibido ver | ago | [ler](https://zcashbrazil.substack.com/p/proibido-ver) |
+| #50 | O descompasso prometeico (o relatório de setembro numera este texto como #51) | ago | [ler](https://zcashbrazil.substack.com/p/o-descompasso-prometeico) |
+| #52 | título não confirmado | set | sem link |
+| #54 | título não confirmado | set | sem link |
+| n/d | Mesmo Que Todos Concordem: o conforto do consenso | 27/10 | [ler](https://zcashbrazil.substack.com/p/mesmo-que-todos-concordem) |
+| #61 | Mentalidade (Mindset) | nov | [ler](https://zcashbrazil.substack.com/p/mentalidade-mindset) |
+| #62 | Sair da tutela | nov | [ler](https://zcashbrazil.substack.com/p/sair-da-tutela) |
+| #63 | O esforço ainda é moeda? | 17/11 | [ler](https://zcashbrazil.substack.com/p/o-esforco-ainda-e-moeda) |
+| #64 | Vida digital | nov | [ler](https://zcashbrazil.substack.com/p/vida-digital) |
+
+Os endereços de #61, #62 e #64 foram montados a partir do título e ainda não foram conferidos. Também citados nas anotações, sem link confirmado: "Você cuida dos seus direitos ao exercer seus deveres?" (semana de 12/10) e a reflexão sobre IA que inverte o foco (a partir de 19/10).
+
+## Lacunas
+
+- 2025: #7 e os títulos de #2, #3, #4, #16, #17 e #18.
+- 2026: janeiro e fevereiro (exceto 24/02), abril e começo de maio (#31 a #37), #43, #51, #53, #55 a #60 e as edições de 12/10 e 19/10.
+
+Para completar, abra uma issue ou um pull request com o título, a data e o link que faltam.
